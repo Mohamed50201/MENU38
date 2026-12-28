@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirty Eight 38 | المنيو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0b09;--bg2:#171210;--card:#1d1613;--gold:#e8b04a;--ember:#ff6a2b;--text:#f5ece2;--muted:#a8998a;--line:#2e231c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body.en{direction:ltr}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));z-index:100}
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 16px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3a1d10 0%,var(--bg) 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 9s ease-in-out infinite}
+.orb.a{width:340px;height:340px;background:var(--ember);top:-80px;left:-80px}
+.orb.b{width:280px;height:280px;background:var(--gold);bottom:-60px;right:-60px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.15)}}
+.logo{font-family:'Playfair Display',serif;font-size:clamp(90px,22vw,170px);font-weight:800;line-height:1.1;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop 1s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.brand{letter-spacing:12px;font-weight:700;font-size:clamp(16px,3.5vw,26px);animation:rise 1s .3s both}
+.tag{color:var(--muted);font-style:italic;margin-top:8px;animation:rise 1s .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.cta{margin-top:28px;display:inline-block;padding:14px 34px;border-radius:40px;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1a0e06;font-weight:800;text-decoration:none;animation:rise 1s .7s both;transition:.3s}
+.cta:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 10px 30px rgba(255,106,43,.45)}
+.bar{position:sticky;top:0;z-index:50;background:rgba(15,11,9,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-top{display:flex;gap:10px;align-items:center;max-width:1100px;margin:0 auto;padding:12px 14px}
+.bar-top input{flex:1;padding:11px 18px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-size:15px;outline:none;transition:.3s}
+.bar-top input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,176,74,.2)}
+#lang{padding:10px 18px;border-radius:30px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:inherit;font-weight:700;cursor:pointer;transition:.3s}
+#lang:hover{background:var(--gold);color:#1a0e06}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-weight:600;cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--gold)}
+.tab.active{background:linear-gradient(135deg,var(--ember),var(--gold));color:#1a0e06;border-color:transparent}
+main{max-width:1100px;margin:0 auto;padding:36px 16px 120px}
+.section{margin-bottom:56px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head h2{font-size:clamp(26px,5vw,38px);font-weight:800;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head span{color:var(--muted);font-family:'Playfair Display',serif;font-size:18px}
+.line{height:2px;width:70px;background:var(--ember);border-radius:2px;margin-bottom:14px;transition:width .8s}
+.section.in .line{width:160px}
+.note{background:rgba(232,176,74,.08);border:1px dashed var(--gold);color:var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;justify-content:space-between;gap:14px;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s,border-color .3s,box-shadow .3s}
+.item.show{opacity:1;transform:none}
+.item:hover{border-color:var(--ember);box-shadow:0 12px 30px rgba(255,106,43,.18);transform:translateY(-5px)}
+.item h3{font-size:17px;font-weight:700}
+.item p{font-size:13px;color:var(--muted);margin-top:4px}
+.price{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;align-items:stretch;align-self:center;min-width:74px;text-align:center}
+.price b{display:block;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1a0e06;border-radius:20px;padding:3px 12px;font-size:15px}
+.price small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.empty{text-align:center;color:var(--muted);padding:60px}
+footer{background:var(--bg2);border-top:1px solid var(--line);text-align:center;padding:34px 16px 110px;color:var(--muted);font-size:14px}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+.wa{position:fixed;bottom:22px;inset-inline-end:22px;z-index:90;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:50px;box-shadow:0 8px 26px rgba(37,211,102,.5);animation:pulse 2.2s infinite;transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:26px;height:26px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 22px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:520px){.wa span{display:none}.wa{padding:15px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<section class="hero">
+<div class="orb a"></div><div class="orb b"></div>
+<div class="logo">38</div>
+<div class="brand">THIRTY EIGHT</div>
+<div class="tag">Made with Love, Served with Passion</div>
+<a class="cta" href="#menu" id="ctaTxt">استكشف المنيو</a>
+</section>
+<div class="bar">
+<div class="bar-top"><input id="q" type="search" placeholder="ابحث في المنيو..."><button id="lang">English</button></div>
+<div class="tabs" id="tabs"></div>
+</div>
+<main id="menu"></main>
+<footer>
+<div>THIRTY EIGHT 38</div>
+<div style="margin-top:8px"><a href="https://facebook.com/thirtyeight.eg" target="_blank" rel="noopener">Facebook</a> · <a href="https://instagram.com/thirtyeight.eg" target="_blank" rel="noopener">Instagram</a> · @thirtyeight.eg</div>
+<div style="margin-top:8px;opacity:.7" id="cur">الأسعار بالجنيه المصري</div>
+</footer>
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+<svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+<span id="waTxt">استفسار؟ كلمنا</span>
+</a>
+<script>
+const BOBA=['بدون بوبا','مع بوبا'];
+const MENU=[
+{id:'sand',ar:'ساندوتشات',en:'Sandwiches',items:[
+{ar:'كلاسيك كريسبي',en:'Classic Crispy',d:'صدور الدجاج الكريسبي، خس وطماطم وخيار مخلل ومايونيز وصوص سويت تشيلي وصوص الجبنة في عيش الشيدر',p:150},
+{ar:'تندوري',en:'Tandoori',p:120},
+{ar:'كريسبي رانش',en:'Crispy Ranch',d:'صدور الدجاج الكريسبي مع شرائح الجبنة والتركي المدخن وصوص الرانش، خس وطماطم وخيار مخلل',p:160},
+{ar:'كريسبي باربيكيو',en:'Crispy BBQ Chicken',d:'صدور الدجاج الكريسبي وروزبيف مدخن مع صوص الباربيكيو، خس وطماطم وخيار مخلل',p:160},
+{ar:'سبرينج رول مقلي',en:'Fried Spring Roll',d:'شرائح الدجاج المقرمش في السبرينج رول المقلي مع صوص الجبنة',p:150},
+{ar:'ناشفيل تورتيلا',en:'Nashville Tortilla',d:'قطع السبرينجس في عيش التورتيلا مع صوص الجبنة المميز والخس مع اختيارك من الشاليمو العادي أو الحار',p:120},
+{ar:'هوت دوج تشيكن راب',en:'Hotdog Chicken Wrap',d:'الهوت دوج وقطع الفراخ الكريسبي في عيش التورتيلا مع الروزبيف وصوص الجبنة والكوكتيل المميز',p:135},
+{ar:'هوت دوج تورتيلا',en:'Hotdog Tortilla',d:'الهوت دوج مع صوص الجبنة والتركي المدخن',p:110},
+{ar:'هوت دوج',en:'Hotdog',d:'ساندوتش الهوت دوج مع الكاتشب والمايونيز',p:90},
+{ar:'ناشفيل',en:'Nashville',d:'قطع السبرينجس في عيش الفينا مع صوص الجبنة',p:100},
+{ar:'دجاج محشي',en:'Stuffed Chicken',d:'صدور الدجاج المحشو بالروزبيف والجبن مع صوص الكوكتيل في عيش البرجر',p:200},
+{ar:'تشيكن سيزر',en:'Chicken Caesar',d:'شرائح الدجاج المشوي والكابوتشينو والفلفل الألوان وصوص السيزر',p:120},
+{ar:'تشيكن فاهيتا',en:'Chicken Fajita',d:'شرائح الدجاج والفلفل الألوان والبصل والزيتون وصوص الجبنة',p:110},
+{ar:'شيش طاووق',en:'Shish Tawook',d:'شيش الطاووق والخضروات المشوية والتومية',p:120},
+{ar:'تورتيلا دجاج مشوي',en:'Grilled Chicken Tortilla',d:'تورتيلا، صدور دجاج مشوي، فلفل ألوان وصوص الرانش',p:125},
+{ar:'ساندوتش جمبري مقلي',en:'Fried Shrimp Sandwich',d:'الجمبري المقلي مع صوص التارتار والجرجير في عيش فينا',p:200},
+{ar:'ساندوتش تونة',en:'Tuna Sandwich',d:'التونة والفلفل الألوان والمايونيز في عيش بني بالشوفان',p:110},
+{ar:'ساندوتش جمبري حار',en:'Hot Shrimp Sandwich',d:'الجمبري المقلي مع صوص الحار في عيش فينا',p:205}]},
+{id:'burger',ar:'برجر',en:'Burgers',items:[
+{ar:'كلاسيك برجر',en:'Classic Burger',d:'ساندوتش البرجر مع الخس والطماطم وصوص الكوكتيل',p:175},
+{ar:'تشيلي بيف برجر',en:'Chili Beef Burger',d:'البرجر مع صوص الجبنة والتشيلي بيف والبصل الحلو والهالابينو والروبيف',p:210},
+{ar:'مشروم برجر',en:'Mushroom Burger',d:'البرجر مع صوص المكسيكان والمشروم والبصل الحلو والتركي المدخن',p:200},
+{ar:'سبيشال برجر',en:'Special Burger',d:'البرجر مع صوص المخصوص والبصل المكرمل والبيض والمشروم وجبنة شيدر وصوص الباربيكيو',p:200}]},
+{id:'wings',ar:'أجنحة',en:'Wings',note:'6 قطع / 10 قطع / 16 قطعة — كل الأنواع بنفس السعر، تقدم مع الخبز',noteEn:'6 / 10 / 16 pieces, same price for every flavor, served with bread',items:[
+{ar:'كلاسيك',en:'Classic',d:'أجنحة مقلية مقرمشة بتتبيلة كلاسيكية متوازنة',v:[65,100,155],l:['6','10','16']},
+{ar:'بافلو',en:'Buffalo',d:'أجنحة مقلية بصلصة البافلو الحارة',v:[65,100,155],l:['6','10','16']},
+{ar:'باربيكيو',en:'BBQ',d:'أجنحة مغطاة بصلصة الباربيكيو',v:[65,100,155],l:['6','10','16']},
+{ar:'ناشفيل هوت',en:'Nashville Hot',d:'أجنحة بتتبيلة ناشفيل الحارة',v:[65,100,155],l:['6','10','16']},
+{ar:'هاني مستر',en:'Honey Mustard',d:'أجنحة مغطاة بصلصة الهاني مستر',v:[65,100,155],l:['6','10','16']}]},
+{id:'meals',ar:'وجبات',en:'Meals',items:[
+{ar:'تشيكن ريزو',en:'Chicken Rizo',d:'أرز الريزو المميز مع قطع الفراخ الكرسبي',p:125},
+{ar:'وجبة الأجنحة',en:'Wings Meal',d:'أرز الريزو مع 6 قطع أجنحة فراخ كرسبي وسلطة الكول سلو والبطاطس',p:250},
+{ar:'وجبة تندر ريزو',en:'Tender Rizo Meal',d:'أرز الريزو مع 4 قطع تندر مع سلطة الكول سلو والبطاطس',p:250},
+{ar:'وجبة جمبري ريزو',en:'Shrimp Rizo Meal',d:'أرز الريزو مع قطع الجمبري المقلي',p:260}]},
+{id:'potato',ar:'ركن البطاطس',en:'Potato Corner',items:[
+{ar:'كريسبي فرايز',en:'Crispy Fries',d:'البطاطس الكرسبي مع الكاتشب',p:60},
+{ar:'فرايد ماشد',en:'Fried Mashed',d:'عجينة البطاطس المهروسة المقلية مع صوص الجبنة وشرائح الزيتون',p:75},
+{ar:'تشيز',en:'Cheese',d:'البطاطس المقلية مع صوص الجبنة',p:75},
+{ar:'هوم ميد شيبس',en:'Homemade Chips',d:'شرائح البطاطس الشيبسي وقطع الهوت دوج والكاتشب',p:60},
+{ar:'ويدجز بوتاتو',en:'Wedges Potato',d:'بطاطس الويدجز وصوص الجبنة والزعتر الفريش',p:75},
+{ar:'38 سبيشال بوتاتو',en:'38 Special Potato',d:'شرائح البطاطس وسموك بيف والتركي المدخن وقطع الدجاج الكرسبي مع صوص الجبنة وصوص الرانش',p:100},
+{ar:'تشيلي بيف بوتاتو',en:'Chilli Beef Potato',d:'البطاطس المقلية مع تشيلي بيف وصوص الجبنة',p:100}]},
+{id:'pasta',ar:'باستا',en:'Pasta',items:[
+{ar:'ميكسد سي فود',en:'Mixed Seafood',d:'المكرونة بالصوص الأبيض مع الجمبري والكاليماري وأصابع الكابوريا',p:170},
+{ar:'ماك آند تشيز تشيكن',en:'Mac & Cheese Chicken',d:'باستا الماك اند تشيز مع قطع الفراخ',p:140},
+{ar:'تشيكن ألفريدو',en:'Chicken Alfredo',d:'مكرونة بالصوص الأبيض مع قطع الفراخ والمشروم',p:125},
+{ar:'سويت تشيكن',en:'Sweet Chicken',d:'المكرونة مع قطع الفراخ والسويت كورن والأناناس المشوي',p:125},
+{ar:'بيستو تشيكن',en:'Pesto Chicken',d:'المكرونة بصوص البيستو وقطع الفراخ الكرسبي وشرائح التركي المدخن والفلفل الألوان',p:130},
+{ar:'جمبري',en:'Shrimp',d:'المكرونة بالصوص الأبيض مع الجمبري',p:220},
+{ar:'كولد كتس',en:'Cold Cuts',d:'المكرونة بالصوص الأبيض مع قطع الهوت دوج والتركي والمدخن والروزبيف والفلفل الألوان',p:125},
+{ar:'بولونيز',en:'Polonez',d:'المكرونة بالصوص الأحمر مع التشيلي بيف',p:125}]},
+{id:'salad',ar:'سلطات',en:'Salads',items:[
+{ar:'تشيكن سيزر',en:'Chicken Caesar',d:'سلطة بصوص السيزر مع صدر الفراخ',p:110},
+{ar:'تاكو',en:'Taco',d:'خبز التورتيلا المحمص مع السلطة الميكس وصوص الرانش وقطع الفراخ الكرسبي',p:110},
+{ar:'مكسيكان',en:'Mexican',d:'قطع الدجاج الكرسبي الحار مع الخضروات وصوص السويت شيلي',p:110},
+{ar:'تونة',en:'Tuna',d:'سلطة المكرونة الفيرونيلي مع التونة والخضروات بزيت الزيتون',p:120},
+{ar:'جريك',en:'Greek',d:'السلطة اليوناني مع الجبنة والزعتر وزيت الزيتون',p:80}]},
+{id:'hot',ar:'مشروبات ساخنة',en:'Hot Drinks',items:[
+{ar:'شاي',en:'Tea',p:25},{ar:'شاي أخضر',en:'Green Tea',p:30},{ar:'شاي حليب',en:'Milk Tea',p:50},{ar:'شاي كرك',en:'Karak Tea',p:60},
+{ar:'ينسون',en:'Anise',p:25},{ar:'نعناع',en:'Mint',p:25},
+{ar:'قهوة تركي سادة (S)',en:'Turkish Coffee Plain (S)',p:40},{ar:'قهوة تركي سادة (D)',en:'Turkish Coffee Plain (D)',p:50},
+{ar:'قهوة تركي محوج (S)',en:'Turkish Coffee Spiced (S)',p:50},{ar:'قهوة تركي محوج (D)',en:'Turkish Coffee Spiced (D)',p:60},
+{ar:'قهوة فرنساوي كلاسيك',en:'French Coffee Classic',p:55},{ar:'قهوة فرنساوي فانيليا',en:'French Coffee Vanilla',p:60},
+{ar:'قهوة فرنساوي شوكلت',en:'French Coffee Chocolate',p:60},{ar:'قهوة فرنساوي كراميل',en:'French Coffee Caramel',p:60},
+{ar:'قهوة فرنساوي بندق',en:'French Coffee Hazelnut',p:65},
+{ar:'سحلب مكسرات',en:'Sahlab Nuts',p:70},{ar:'سحلب بستاشيو',en:'Sahlab Pistachio',p:85},
+{ar:'هوت شوكلت كلاسيك',en:'Hot Chocolate Classic',p:90},{ar:'هوت شوكلت مارشميلو',en:'Hot Chocolate Marshmallow',p:110},
+{ar:'هوت نوتيلا',en:'Hot Nutella',p:120},{ar:'هوت أوريو',en:'Hot Oreo',p:120},{ar:'هوت لوتس',en:'Hot Lotus',p:120},{ar:'هوت كيندر',en:'Hot Kinder',p:120}]},
+{id:'espresso',ar:'إسبريسو',en:'Espresso',items:[
+{ar:'اسبريسو (S)',en:'Espresso (S)',p:40},{ar:'اسبريسو (D)',en:'Espresso (D)',p:60},{ar:'لاتيه',en:'Latte',p:90},{ar:'كابتشينو',en:'Cappuccino',p:90},
+{ar:'ميكاتو',en:'Macchiato',p:60},{ar:'فلات وايت',en:'Flat White',p:70},{ar:'كورتادو',en:'Cortado',p:75},{ar:'اسبانش لاتيه',en:'Spanish Latte',p:100},
+{ar:'موكا وايت',en:'White Mocha',p:90},{ar:'موكا دارك',en:'Dark Mocha',p:90},{ar:'أمريكانو',en:'Americano',p:65},
+{ar:'نسكافيه بلاك',en:'Nescafe Black',p:60},{ar:'نسكافيه حليب',en:'Nescafe Milk',p:75}]},
+{id:'bakery',ar:'مخبوزات',en:'Bakery',items:[
+{ar:'كرواسون سادة',en:'Plain Croissant',p:70},{ar:'كرواسون بيف',en:'Beef Croissant',p:95},{ar:'كرواسون ميكس جبن',en:'Mixed Cheese Croissant',p:100},
+{ar:'كرواسون تركي مدخن',en:'Smoked Turkey Croissant',p:120},{ar:'كرواسون نوتيلا',en:'Nutella Croissant',p:120},{ar:'كرواسون كيندر',en:'Kinder Croissant',p:120},
+{ar:'كرواسون لوتس',en:'Lotus Croissant',p:120},{ar:'كرواسون شوكلت',en:'Chocolate Croissant',p:120},{ar:'كرواسون بستاشيو',en:'Pistachio Croissant',p:135}]},
+{id:'icecoffee',ar:'آيس كوفي',en:'Ice Coffee',note:'السعر الأول بدون بوبا والثاني مع بوبا',noteEn:'First price plain, second price with boba',items:[
+{ar:'آيس لاتيه كلاسيك',en:'Classic Iced Latte',v:[90,120],l:BOBA},
+{ar:'آيس لاتيه فليفر (فانيليا، كراميل، بندق، جوز هند)',en:'Flavored Iced Latte (vanilla, caramel, hazelnut, coconut)',v:[115,145],l:BOBA},
+{ar:'آيس اسبانيش لاتيه',en:'Iced Spanish Latte',v:[115,150],l:BOBA},
+{ar:'آيس سولتد كراميل',en:'Iced Salted Caramel',v:[130,160],l:BOBA},
+{ar:'آيس لاتيه بستاشيو',en:'Iced Pistachio Latte',v:[125,155],l:BOBA},
+{ar:'آيس موكا وايت',en:'Iced White Mocha',v:[115,145],l:BOBA},
+{ar:'آيس موكا دارك',en:'Iced Dark Mocha',v:[115,145],l:BOBA},
+{ar:'آيس أمريكانو',en:'Iced Americano',p:70},{ar:'ديرتي اسبريسو',en:'Dirty Espresso',p:140}]},
+{id:'icechoc',ar:'آيس شوكليت',en:'Ice Chocolate',note:'السعر الأول بدون بوبا والثاني مع بوبا',noteEn:'First price plain, second price with boba',items:[
+{ar:'آيس شوكلت كلاسيك',en:'Classic Ice Chocolate',v:[110,140],l:BOBA},{ar:'آيس شوكلت نوتيلا',en:'Nutella Ice Chocolate',v:[115,150],l:BOBA},
+{ar:'آيس شوكلت كيندر',en:'Kinder Ice Chocolate',v:[115,150],l:BOBA},{ar:'آيس شوكلت لوتس',en:'Lotus Ice Chocolate',v:[115,150],l:BOBA},
+{ar:'آيس شوكلت موكا وايت',en:'White Mocha Ice Chocolate',v:[130,160],l:BOBA},{ar:'آيس شوكلت موكا دارك',en:'Dark Mocha Ice Chocolate',v:[130,160],l:BOBA}]},
+{id:'frappe',ar:'فرابيه',en:'Frappe',note:'السعر الأول بدون بوبا والثاني مع بوبا',noteEn:'First price plain, second price with boba',items:[
+{ar:'فرابيه فانيليا',en:'Vanilla Frappe',v:[95,125],l:BOBA},{ar:'فرابيه كراميل',en:'Caramel Frappe',v:[110,140],l:BOBA},
+{ar:'فرابيه شوكلت',en:'Chocolate Frappe',v:[110,140],l:BOBA},{ar:'فرابيه كيندر',en:'Kinder Frappe',v:[120,150],l:BOBA},
+{ar:'فرابيه لوتس',en:'Lotus Frappe',v:[120,150],l:BOBA},{ar:'فرابيه بستاشيو',en:'Pistachio Frappe',v:[135,165],l:BOBA}]},
+{id:'matcha',ar:'ماتشا',en:'Matcha',items:[
+{ar:'ماتشا لاتيه',en:'Matcha Latte',p:125},{ar:'آيس ماتشا كلاسيك',en:'Iced Matcha Classic',v:[115,145],l:BOBA},
+{ar:'آيس ماتشا مانجا',en:'Iced Matcha Mango',v:[135,165],l:BOBA},{ar:'آيس ماتشا فراولة',en:'Iced Matcha Strawberry',v:[135,165],l:BOBA},
+{ar:'آيس ماتشا جوز هند',en:'Iced Matcha Coconut',v:[130,160],l:BOBA}]},
+{id:'icetea',ar:'آيس تي',en:'Ice Tea',items:[
+{ar:'آيس تي باشون فروت',en:'Passion Fruit Ice Tea',v:[120,150],l:BOBA},{ar:'آيس تي خوخ',en:'Peach Ice Tea',v:[110,140],l:BOBA},
+{ar:'ميلك تي كراميل',en:'Caramel Milk Tea',v:[100,130],l:BOBA}]},
+{id:'mojito',ar:'موهيتو',en:'Mojito',note:'عادي / بوبا / بوبينج',noteEn:'Plain / with boba / with popping',items:[
+{ar:'موهيتو كلاسيك',en:'Classic Mojito',v:[75,105,110],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو بلوبيري',en:'Blueberry Mojito',v:[85,115,120],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو فراولة',en:'Strawberry Mojito',v:[85,115,120],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو ميكس بيري',en:'Mixed Berry Mojito',v:[85,115,120],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو بلو كوراسو',en:'Blue Curacao Mojito',v:[80,110,115],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو باشون',en:'Passion Mojito',v:[85,115,120],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو كيوي',en:'Kiwi Mojito',v:[85,115,120],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو باشون فروت',en:'Passion Fruit Mojito',v:[90,120,125],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو ريدبول كلاسيك',en:'Red Bull Classic Mojito',v:[100,130,135],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو ريدبول باشون فروت',en:'Red Bull Passion Fruit Mojito',v:[120,150,155],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو ريدبول بلوبيري',en:'Red Bull Blueberry Mojito',v:[120,150,155],l:['عادي','بوبا','بوبينج']},
+{ar:'موهيتو ريدبول فراولة',en:'Red Bull Strawberry Mojito',v:[120,150,155],l:['عادي','بوبا','بوبينج']}]},
+{id:'juice',ar:'عصائر فريش',en:'Fresh Juice',items:[
+{ar:'مانجا',en:'Mango',p:90},{ar:'فراولة',en:'Strawberry',p:90},{ar:'كيوي',en:'Kiwi',p:90},{ar:'ليمون',en:'Lemon',p:70},
+{ar:'ليمون نعناع',en:'Lemon Mint',p:70},{ar:'أفوكادو بالعسل',en:'Avocado with Honey',p:130},{ar:'أفوكادو مكسرات',en:'Avocado with Nuts',p:150}]},
+{id:'smoothie',ar:'سموزي',en:'Smoothies',items:[
+{ar:'سموزي بلوبيري',en:'Blueberry Smoothie',p:95},{ar:'سموزي فراولة',en:'Strawberry Smoothie',p:95},{ar:'سموزي ميكس بيري',en:'Mixed Berry Smoothie',p:95},
+{ar:'سموزي كيوي',en:'Kiwi Smoothie',p:95},{ar:'سموزي خوخ',en:'Peach Smoothie',p:95},{ar:'سموزي مانجا خوخ',en:'Mango Peach Smoothie',p:120},
+{ar:'سموزي باشون فروت',en:'Passion Fruit Smoothie',p:120},{ar:'سموزي ليمون',en:'Lemon Smoothie',p:75},{ar:'سموزي ليمون نعناع',en:'Lemon Mint Smoothie',p:75}]},
+{id:'soft',ar:'مشروبات غازية',en:'Soft Drinks',items:[
+{ar:'شيري كولا',en:'Cherry Cola',p:85},{ar:'جيلي كولا',en:'Jelly Cola',p:85},{ar:'كولا بلوبيري',en:'Blueberry Cola',p:80},
+{ar:'كولا فراولة',en:'Strawberry Cola',p:80},{ar:'مانجا باشون',en:'Mango Passion',p:85},{ar:'مانجا كيوي',en:'Mango Kiwi',p:80},{ar:'باشون فروت',en:'Passion Fruit',p:80}]},
+{id:'icecream',ar:'آيس كريم',en:'Ice Cream',items:[
+{ar:'آيس كريم فانيليا',en:'Vanilla',p:40},{ar:'آيس كريم شوكلت',en:'Chocolate',p:50},{ar:'آيس كريم كراميل',en:'Caramel',p:50},
+{ar:'آيس كريم فراولة',en:'Strawberry',p:50},{ar:'آيس كريم بلوبيري',en:'Blueberry',p:50},{ar:'آيس كريم ميكس بيري',en:'Mixed Berry',p:50},
+{ar:'آيس كريم مانجا',en:'Mango',p:60},{ar:'آيس كريم نوتيلا',en:'Nutella',p:60},{ar:'آيس كريم لوتس',en:'Lotus',p:60},
+{ar:'آيس كريم كيندر',en:'Kinder',p:60},{ar:'آيس كريم أوريو',en:'Oreo',p:60},{ar:'آيس كريم بستاشيو',en:'Pistachio',p:65},{ar:'اسبريسو أفوكاتو',en:'Espresso Affogato',p:75}]},
+{id:'extra',ar:'إضافات',en:'Extras',items:[
+{ar:'بوبا',en:'Boba',p:35},{ar:'بوبينج',en:'Popping',p:50},{ar:'فليفر',en:'Flavor',p:25},{ar:'صوص',en:'Sauce',p:35},
+{ar:'مارشميلو',en:'Marshmallow',p:20},{ar:'حليب',en:'Milk',p:25},{ar:'مكسرات',en:'Nuts',p:30},{ar:'صوص بستاشيو',en:'Pistachio Sauce',p:50}]}
+];
+</script>
+<script>
+const WA_NUMBER='201033676035'; // put the cafe WhatsApp number here
+let lang='ar',active='all',query='',io;
+const T={
+ar:{ph:'ابحث في المنيو...',cta:'استكشف المنيو',wa:'استفسار؟ كلمنا',cur:'الأسعار بالجنيه المصري',btn:'English',all:'الكل',none:'مفيش نتايج',msg:'مرحباً، عندي استفسار عن المنيو'},
+en:{ph:'Search the menu...',cta:'Explore the menu',wa:'Questions? Chat with us',cur:'Prices in Egyptian pounds',btn:'العربية',all:'All',none:'No results',msg:'Hello, I have a question about the menu'}};
+const $=s=>document.querySelector(s);
+function priceHtml(it){
+  if(it.v){return '<div class="price">'+it.v.map((x,i)=>'<div><b>'+x+'</b>'+(it.l?'<small>'+it.l[i]+'</small>':'')+'</div>').join('')+'</div>'}
+  return '<div class="price"><b>'+it.p+'</b></div>';
+}
+function render(){
+  const en=lang==='en',q=query.trim().toLowerCase();
+  const box=$('#menu');box.innerHTML='';
+  let shown=0;
+  MENU.forEach(sec=>{
+    if(active!=='all'&&active!==sec.id)return;
+    const items=sec.items.filter(it=>!q||(it.ar+' '+it.en+' '+(it.d||'')).toLowerCase().includes(q));
+    if(!items.length)return;
+    shown+=items.length;
+    const s=document.createElement('section');s.className='section';s.id='s-'+sec.id;
+    s.innerHTML='<div class="sec-head"><h2>'+(en?sec.en:sec.ar)+'</h2><span>'+(en?sec.ar:sec.en)+'</span></div><div class="line"></div>'+
+      (sec.note?'<div class="note">'+(en?(sec.noteEn||sec.note):sec.note)+'</div>':'')+
+      '<div class="grid">'+items.map(it=>'<div class="item"><div><h3>'+(en?it.en:it.ar)+'</h3>'+(it.d&&!en?'<p>'+it.d+'</p>':'')+(en?'<p>'+it.ar+'</p>':'')+'</div>'+priceHtml(it)+'</div>').join('')+'</div>';
+    box.appendChild(s);
+  });
+  if(!shown)box.innerHTML='<div class="empty">'+T[lang].none+'</div>';
+  observe();
+}
+function observe(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show');if(e.target.classList.contains('section'))e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.item,.section').forEach((el,i)=>{
+    el.style.transitionDelay=el.classList.contains('item')?((i%6)*60)+'ms':'0ms';
+    io.observe(el);
+  });
+}
+function tabs(){
+  const en=lang==='en';
+  $('#tabs').innerHTML='<button class="tab '+(active==='all'?'active':'')+'" data-id="all">'+T[lang].all+'</button>'+
+    MENU.map(s=>'<button class="tab '+(active===s.id?'active':'')+'" data-id="'+s.id+'">'+(en?s.en:s.ar)+'</button>').join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+    active=b.dataset.id;tabs();render();
+    window.scrollTo({top:$('.hero').offsetHeight,behavior:'smooth'});
+  });
+}
+function texts(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.body.classList.toggle('en',lang==='en');
+  $('#q').placeholder=T[lang].ph;
+  $('#ctaTxt').textContent=T[lang].cta;
+  $('#waTxt').textContent=T[lang].wa;
+  $('#cur').textContent=T[lang].cur;
+  $('#lang').textContent=T[lang].btn;
+  $('#wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(T[lang].msg);
+}
+$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';texts();tabs();render()};
+$('#q').oninput=e=>{query=e.target.value;render()};
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  $('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+texts();tabs();render();
+</script>
+</body>
+</html>
